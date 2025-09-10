@@ -86,7 +86,7 @@ public class skill : MonoBehaviour
                             {
                                 hit = true;
                                 Debug.Log("찐" + tileNum);
-                                tile.GetComponent<TileScript>().SetTileColor(3, new Color32(100, 0, 123, 255));
+                                tile.GetComponent<TileScript>().SetTileColor(3, new Color32(204, 204, 204, 50));
                                 tile.GetComponent<TileScript>().SwitchColors(3);
                                 ShowTiles.Add(tile);
                                 ShowNumbers.Add(maxindex);

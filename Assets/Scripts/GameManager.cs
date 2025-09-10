@@ -70,45 +70,101 @@ public class GameManager : MonoBehaviour
 
     private void NextShipClicked()
     {
-        if(!setupComplete)
+        float yRotation = ships[shipIndex].transform.eulerAngles.y;
+
+        if (yRotation > 45 && yRotation <= 135)
         {
-            RaycastHit hit;
-            if(Physics.Raycast(ships[shipIndex].transform.position, Vector3.down, out hit))
+            shipScript.Ver();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, -90f);
+        }
+        else if (yRotation > 135 && yRotation <= 225)
+        {
+            shipScript.HO();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, 0);
+        }
+        else if (yRotation > 225 && yRotation <= 315)
+        {
+            shipScript.Ver();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, 90f);
+        }
+        else
+        {
+            shipScript.HO();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, 180);
+        }
+        shipScript.ClearTileList();
+        RaycastHit hit;
+        if (Physics.Raycast(ships[shipIndex].transform.position, Vector3.down, out hit, 4, LayerMask.GetMask("tile")))
+        {
+            GameObject tile = hit.collider.gameObject;
+            PlaceShip(tile);
+            shipScript.SetClickedTile(tile);
+            Debug.Log(hit.collider.name);
+        }
+        Invoke("boat", 1);
+        
+        
+        
+    }
+
+    private void boat()
+    {
+        float yRotation = ships[shipIndex].transform.eulerAngles.y;
+
+        if (yRotation > 45 && yRotation <= 135)
+        {
+            shipScript.Ver();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, -90f);
+        }
+        else if (yRotation > 135 && yRotation <= 225)
+        {
+            shipScript.HO();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, 0);
+        }
+        else if (yRotation > 225 && yRotation <= 315)
+        {
+            shipScript.Ver();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, 90f);
+        }
+        else
+        {
+            shipScript.HO();
+            shipScript.transform.rotation = Quaternion.Euler(-90, 180, 180);
+        }
+
+        if (!shipScript.OnGameBoard())
+        {
+            shipScript.FlashColor(Color.red);
+        }
+        else
+        {
+            if (!setupComplete)
             {
-                GameObject tile = hit.collider.gameObject;
-                PlaceShip(tile);
-                shipScript.SetClickedTile(tile);
                 ships[shipIndex].GetComponent<MoveShip>().enabled = false;
-                float rotationY = ships[shipIndex].transform.eulerAngles.y;
-                
+                shipScript.GetComponent<Rigidbody>().isKinematic = true;
+                shipScript.GetComponent<MoveShip>().camera.SetActive(false);
+                shipIndex++;
+                if (shipIndex >= ships.Length)
+                {
+                    nextBtn.gameObject.SetActive(false);
+                    skill.SetActive(true);
+                    woodDock.SetActive(false);
+                    topText.text = "적 타일을 맞춰보세요.";
+                    setupComplete = true;
+                    SoundManager.Instance.PlayBGMSound("Battle", 1f);
+
+                    for (int i = 0; i < ships.Length; i++) ships[i].SetActive(false);
+                }
+                else
+                {
+                    ships[shipIndex].GetComponent<MoveShip>().enabled = true;
+                    shipScript = ships[shipIndex].GetComponent<ShipScript>();
+                    shipScript.FlashColor(Color.yellow);
+                }
+                    
             }
             
         }
-        else if (!shipScript.OnGameBoard())
-        {
-            shipScript.FlashColor(Color.red);
-        } 
-        else
-        {
-            if(shipIndex <= ships.Length - 2)
-            {
-                shipIndex++;
-                shipScript = ships[shipIndex].GetComponent<ShipScript>();
-                shipScript.FlashColor(Color.yellow);
-            }
-            else
-            {
-                nextBtn.gameObject.SetActive(false);
-                skill.SetActive(true);
-                woodDock.SetActive(false);
-                topText.text = "적 타일을 맞춰보세요.";
-                setupComplete = true;
-                SoundManager.Instance.PlayBGMSound("Battle", 1f);
-
-                for (int i = 0; i < ships.Length; i++) ships[i].SetActive(false);
-            }
-        }
-        
     }
 
     public void TileClicked(GameObject tile)

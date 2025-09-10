@@ -10,6 +10,7 @@ public class MoveShip : MonoBehaviour
     public Vector3 rotation = new Vector3(0f, 0f, 0f);
     
     private Rigidbody rb;
+    public GameObject camera;
 
     private void Awake()
     {
@@ -18,6 +19,7 @@ public class MoveShip : MonoBehaviour
 
     private void Start()
     {
+        camera.SetActive(true);
         transform.position = new Vector3(10, 1, 10);
         GameManager.instance.shipScript = transform.GetComponent<ShipScript>();
     }

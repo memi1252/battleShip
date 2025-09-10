@@ -12,9 +12,12 @@ public class ShipScript : MonoBehaviour
     int hitCount = 0;
     public int shipSize;
 
+    private float xoffset1;
+    private float zoffset1;
+
     private Material[] allMaterials;
 
-    List<GameObject> touchTiles = new List<GameObject>();
+    public List<GameObject> touchTiles = new List<GameObject>();
     List<Color> allColors = new List<Color>();
 
     private void Start()
@@ -22,6 +25,8 @@ public class ShipScript : MonoBehaviour
         allMaterials = GetComponent<Renderer>().materials;
         for (int i = 0; i < allMaterials.Length; i++)
             allColors.Add(allMaterials[i].color);
+        xoffset1 = xOffset;
+        zoffset1 = zOffset;
     }
     private void OnCollisionEnter(Collision collision)
     {
@@ -36,6 +41,20 @@ public class ShipScript : MonoBehaviour
         touchTiles.Clear();
     }
 
+    public void HO()
+    {
+        xOffset = xoffset1;
+        zOffset = zoffset1;
+    }
+
+    public void Ver()
+    {
+        xOffset = zoffset1;
+        zOffset = xoffset1;
+    }
+
+
+
 
     public Vector3 GetOffsetVec(Vector3 tilePos)
     {
@@ -48,9 +67,7 @@ public class ShipScript : MonoBehaviour
         touchTiles.Clear();
         transform.localEulerAngles += new Vector3(0, 0, nextZRotation);
         nextZRotation *= -1;
-        float temp = xOffset;
-        xOffset = zOffset;
-        zOffset = temp;
+        
         if (clickedTile == null) return;
         SetPosition(clickedTile.transform.position);
     }

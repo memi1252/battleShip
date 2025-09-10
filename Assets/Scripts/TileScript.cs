@@ -22,7 +22,7 @@ public class TileScript : MonoBehaviour
     void Update()
     {
         ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        if(Physics.Raycast(ray, out hit))
+        if(Physics.Raycast(ray, out hit, 100, LayerMask.GetMask("tile")))
         {
             if(Input.GetMouseButtonDown(0) && hit.collider.gameObject.name == gameObject.name)
             {

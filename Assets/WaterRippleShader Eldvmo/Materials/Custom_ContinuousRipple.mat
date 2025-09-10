@@ -25,7 +25,7 @@ Material:
     m_TexEnvs:
     - _Texture:
         m_Texture: {fileID: 2800000, guid: 64245e28b38ea65499103ee71cf3737d, type: 3}
-        m_Scale: {x: 10, y: 10}
+        m_Scale: {x: 70, y: 70}
         m_Offset: {x: 0, y: 0}
     - _WaterTexture1:
         m_Texture: {fileID: 2800000, guid: 40633895f87a96343ab2e3385d9f4fd8, type: 3}
@@ -37,16 +37,16 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Decay: 3
+    - _Decay: 10
     - _RippleDecay: 2
     - _RippleFrequency: 40.01
     - _RippleSpeed: 1
     - _StencilRef: 0
     - _WaveAmplitude: 0.5
-    - _WaveFrequency: 50
+    - _WaveFrequency: 0
     - _WaveLiftTime: 10
-    - _WaveSpeed: 1.5
-    - _WaveStrength: 0.5
+    - _WaveSpeed: 0
+    - _WaveStrength: 0
     - _maxRipple: 30
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
